@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- Wi-Fi Direct (WinRT) API'leri icin Windows TFM gerekli -->
+    <TargetFramework>net9.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PlatformTarget>x64</PlatformTarget>
+    <RootNamespace>OfflineAP</RootNamespace>
+    <AssemblyName>OfflineAP</AssemblyName>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <!-- netsh hostednetwork, IP ve güvenlik duvarı ayarları yönetici yetkisi ister -->
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- setup\ikon_ciz.py ile üretilir -->
+    <ApplicationIcon>app.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="legacy\**" />
+    <None Remove="legacy\**" />
+  </ItemGroup>
+
+</Project>

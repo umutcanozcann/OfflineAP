@@ -1,0 +1,13 @@
+;The comment below contains SFX script commands
+
+Title=OfflineAP Kurulumu
+Text
+{
+OfflineAP - Internetsiz / Kontrollu Wi-Fi Erisim Noktasi
+
+Kurulum dosyalari gecici klasore acilacak ve kurulum baslatilacak.
+Windows yonetici izni (UAC) isteyecektir.
+}
+TempMode
+Setup=kur.cmd
+Overwrite=1

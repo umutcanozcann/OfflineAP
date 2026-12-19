@@ -1,0 +1,63 @@
+OfflineAP - Internetsiz / Kontrollu Cikisli Wi-Fi Erisim Noktasi
+================================================================
+
+NE ISE YARAR
+------------
+Bilgisayarin Wi-Fi kartini bir erisim noktasina (AP) cevirir. Bagladiginiz
+telefon/tablet PC'ye ulasir, fakat:
+
+  - Internetsiz mod: hicbir trafik PC'nin disina cikmaz (IP yonlendirme kapali).
+  - Kontrollu cikis modu: yalnizca onayladiginiz alan adlari disari cikar;
+    kalan tum istekler engellenir ve kayit altina alinir.
+
+Cihazlara otomatik IP, program icindeki DHCP sunucusu tarafindan verilir
+(varsayilan ag 192.168.50.0/24, PC 192.168.50.1).
+
+KURULUM
+-------
+1. OfflineAP-Setup.exe dosyasini cift tiklayin.
+2. Windows yonetici izni (UAC) isteyecek, Evet deyin.
+3. Program "C:\Program Files\OfflineAP" altina kurulur; Baslat menusune ve
+   masaustune "OfflineAP" kisayolu eklenir.
+
+.NET veya baska bir bilesen kurmaya gerek yoktur; program kendi kendine yeter.
+
+GEREKSINIMLER
+-------------
+- Windows 10/11 64 bit.
+- Hosted Network destekleyen bir Wi-Fi karti. Kontrol icin komut isteminde:
+      netsh wlan show drivers
+  Ciktidaki "Hosted network supported" satiri "Yes" olmalidir. Dahili kart
+  desteklemiyorsa Atheros AR9271 gibi bir USB Wi-Fi adaptoru kullanin
+  (bu program o kartla test edilmistir).
+- Program her acilista yonetici yetkisi ister (netsh, IP ve guvenlik duvari
+  ayarlari icin).
+
+KULLANIM
+--------
+1. Ag adi ve sifreyi (en az 8 karakter) girip "Baslat"a basin.
+2. Telefonu bu aga baglayin; IP otomatik gelir.
+3. Bagli cihazlar ve verilen IP'ler listede, olan biten "Gunluk" bolumunde
+   gorunur.
+4. Kontrollu cikis modunda, cihazin istedigi alan adlari onay kutusu olarak
+   dusere; izin verdiginiz alan adlari disari cikar.
+
+DOSYALAR
+--------
+Ayarlar, kiralar ve gunluk:   %APPDATA%\OfflineAP
+  - settings.json   ayarlar ve kural listesi
+  - offlineap.log   calisma gunlugu
+
+KALDIRMA
+--------
+Ayarlar ve Uygulamalar listesinden "OfflineAP" - Kaldir, ya da dogrudan
+"C:\Program Files\OfflineAP\kaldir.cmd" dosyasini calistirin. Kaldirma islemi
+%APPDATA%\OfflineAP altindaki ayar ve gunlukleri SILMEZ.
+
+NOTLAR
+------
+- Erisim noktasi yayindayken Wi-Fi karti ayni kanalda calistigi icin kartin
+  mevcut Wi-Fi baglantisi kopabilir. PC'nin interneti gerekiyorsa Ethernet
+  kablosu kullanin.
+- GlassWire, Hyper-V ve Windows Internet Paylasimi 67/53 numarali portlari
+  tutabilir; program bu portlari paylasimli acar, calismasini engellemez.
