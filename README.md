@@ -46,4 +46,4 @@ The first command produces `dist\app\OfflineAP.exe`, which can be run directly a
 
 ## License
 
-See [LICENSE](LICENSE).
+Apache License 2.0; see [LICENSE](LICENSE). Third-party components and their licenses are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
